@@ -3,8 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "pnpm --filter playground dev",
-    "build": "pnpm --filter @benkhz/tailworker build && pnpm --filter playground build"
+    "dev": "pnpm --filter docs dev",
+    "build": "pnpm --filter @benkhz/tailworker build && pnpm --filter docs build",
+    "test": "pnpm --filter @benkhz/tailworker test",
+    "playground": "pnpm --filter playground dev",
+    "release": "pnpm --filter @benkhz/tailworker build && pnpm --filter @benkhz/tailworker publish --access public"
   },
   "devDependencies": {
     "typescript": "^5.9.3"
