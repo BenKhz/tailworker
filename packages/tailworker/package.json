@@ -1,0 +1,22 @@
+{
+  "name": "@benkhz/tailworker",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "exports": {
+    ".": {
+      "import": "./src/index.ts",
+      "types": "./src/index.ts"
+    },
+    "./worker": {
+      "import": "./src/worker.ts",
+      "types": "./src/worker.ts"
+    }
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "tailwindcss": "workspace:^"
+  }
+}

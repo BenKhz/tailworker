@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tailwind CSS Browser Worker Playground</title>
+    <style> :root { --color-brand: oklch(0.6 0.2 260); } </style>
+    <style type="text/tailwindcss">
+      @theme {
+        --color-brand: var(--color-brand);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gray-50 font-sans">
+    <div class="mx-auto max-w-3xl px-6 py-16">
+      <header class="mb-12 text-center">
+        <h1 class="text-4xl font-bold tracking-tight text-gray-900">
+          Tailwind CSS
+          <span class="text-brand">Browser Worker</span>
+        </h1>
+        <p class="mt-3 text-lg text-gray-500">
+          CSS compilation running in a Web Worker, off the main thread.
+        </p>
+      </header>
+
+      <section class="mb-10 rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-widest text-gray-400">
+          Live Class Preview
+        </h2>
+        <div id="preview" class="flex flex-wrap items-center gap-3">
+          <button
+            class="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white shadow-sm hover:opacity-90"
+          >
+            Brand button
+          </button>
+          <button
+            class="rounded-lg bg-gray-100 px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-200"
+          >
+            Neutral button
+          </button>
+          <span class="rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-700">
+            Active
+          </span>
+          <span class="rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-700">
+            Error
+          </span>
+        </div>
+      </section>
+
+      <section class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200">
+        <h2 class="mb-4 text-sm font-semibold uppercase tracking-widest text-gray-400">
+          Add Classes
+        </h2>
+        <div class="flex gap-3">
+          <input
+            id="class-input"
+            type="text"
+            placeholder="e.g. text-blue-500 font-bold underline"
+            class="flex-1 rounded-lg border border-gray-300 px-4 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
+          />
+          <button
+            id="add-btn"
+            class="rounded-lg bg-brand px-5 py-2 text-sm font-medium text-white hover:opacity-90"
+          >
+            Add
+          </button>
+        </div>
+        <div id="dynamic-container" class="mt-4 flex flex-wrap gap-2"></div>
+      </section>
+
+      <footer class="mt-8 flex items-center justify-center gap-4 text-xs text-gray-400">
+        <button
+          id="compile-global-btn"
+          disabled
+          class="rounded-lg bg-brand px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-40"
+        >
+          Compile Global
+        </button>
+        <button
+          id="compile-document-btn"
+          disabled
+          class="rounded-lg bg-gray-700 px-4 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-40"
+        >
+          Compile Document
+        </button>
+        Worker status: <span id="status" class="font-medium text-gray-600">initializing…</span>
+      </footer>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

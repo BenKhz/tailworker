@@ -1,0 +1,12 @@
+{
+  "name": "tw-browser-worker-root",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "pnpm --filter playground dev",
+    "build": "pnpm --filter @benkhz/tailworker build && pnpm --filter playground build"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3"
+  }
+}
