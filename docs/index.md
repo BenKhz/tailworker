@@ -36,10 +36,16 @@ worker.onmessage = (e: MessageEvent<WorkerOutgoing>) => {
   if (e.data.type === 'global-css') {
     globalSheet.textContent = e.data.global      // preflight + full theme, inject once
     documentSheet.textContent = e.data.document  // utilities for current classes
+  } else if (e.data.type === 'document-css') {
+    documentSheet.textContent = e.data.document  // updated utilities only
   }
 }
 
+// Full compile on load — always call this first
 worker.postMessage({ type: 'compile', css: '', classes: ['text-blue-500'] } satisfies WorkerIncoming)
+
+// Fast incremental rebuild when new classes are discovered (additive only)
+worker.postMessage({ type: 'build', classes: ['text-blue-500', 'font-bold'] } satisfies WorkerIncoming)
 ```
 
 ### Standalone (no build tool)
@@ -57,9 +63,11 @@ const worker = new Worker(
 
 | Message | Direction | Description |
 | --- | --- | --- |
-| `{ type: 'compile', css, classes }` | → worker | Full compile. `css` is optional custom `@theme` CSS. Always produces a fresh result for exactly the classes provided. |
+| `{ type: 'compile', css, classes }` | → worker | Full compile. Tears down and rebuilds the compiler — output is always an exact match for the classes provided. |
+| `{ type: 'build', classes }` | → worker | Incremental rebuild. Fast, but additive — previously seen classes are never forgotten. |
 | `{ type: 'ready' }` | ← worker | Worker initialized. Send your first `compile` here. |
 | `{ type: 'global-css', global, document }` | ← worker | Response to `compile`. Inject `global` once (preflight + full theme); replace `document` (utilities) on every update. |
+| `{ type: 'document-css', document }` | ← worker | Response to `build`. Replace the utilities sheet. |
 | `{ type: 'error', message }` | ← worker | Compilation error. |
 
 ## Demo
