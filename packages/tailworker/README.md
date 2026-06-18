@@ -17,21 +17,19 @@ npm install @benkhz/tailworker
 Tailwind is resolved from your own dependencies. Use Vite's `?worker` import to run compilation off the main thread.
 
 ```ts
-import type { WorkerOutgoing } from '@benkhz/tailworker'
+import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
 import TailworkerClass from '@benkhz/tailworker/worker?worker'
 
 const worker = new TailworkerClass()
 
 worker.onmessage = (e: MessageEvent<WorkerOutgoing>) => {
   if (e.data.type === 'global-css') {
-    globalSheet.textContent = e.data.global   // preflight + full theme, inject once
-    documentSheet.textContent = e.data.document
-  } else if (e.data.type === 'document-css') {
-    documentSheet.textContent = e.data.document // utilities only, update on class changes
+    globalSheet.textContent = e.data.global      // preflight + full theme, inject once
+    documentSheet.textContent = e.data.document  // utilities for current classes
   }
 }
 
-worker.postMessage({ type: 'compile', css: '', classes: ['text-blue-500'] })
+worker.postMessage({ type: 'compile', css: '', classes: ['text-blue-500'] } satisfies WorkerIncoming)
 ```
 
 ### Standalone (no build tool)

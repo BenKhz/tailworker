@@ -27,27 +27,19 @@ pnpm add @benkhz/tailworker
 Your build already has `tailwindcss` — the worker just moves compilation off the main thread.
 
 ```ts
-import type { WorkerOutgoing } from '@benkhz/tailworker'
+import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
 import TailworkerClass from '@benkhz/tailworker/worker?worker'
 
 const worker = new TailworkerClass()
 
 worker.onmessage = (e: MessageEvent<WorkerOutgoing>) => {
   if (e.data.type === 'global-css') {
-    // Inject once: preflight + full theme
-    globalSheet.textContent = e.data.global
-    documentSheet.textContent = e.data.document
-  } else if (e.data.type === 'document-css') {
-    // Update utilities on class changes
-    documentSheet.textContent = e.data.document
+    globalSheet.textContent = e.data.global      // preflight + full theme, inject once
+    documentSheet.textContent = e.data.document  // utilities for current classes
   }
 }
 
-// Full compile on load (sends back global-css)
-worker.postMessage({ type: 'compile', css: '', classes: ['text-blue-500'] })
-
-// Fast rebuild when classes change (sends back document-css)
-worker.postMessage({ type: 'build', classes: ['text-blue-500', 'font-bold'] })
+worker.postMessage({ type: 'compile', css: '', classes: ['text-blue-500'] } satisfies WorkerIncoming)
 ```
 
 ### Standalone (no build tool)
@@ -65,11 +57,9 @@ const worker = new Worker(
 
 | Message | Direction | Description |
 | --- | --- | --- |
-| `{ type: 'compile', css, classes }` | → worker | Full compile: rebuilds global CSS + utilities. Send on load or when custom `@theme` changes. |
-| `{ type: 'build', classes }` | → worker | Fast rebuild of utilities only. Send when the class list changes. |
-| `{ type: 'ready' }` | ← worker | Worker is initialized. Trigger your first `compile` here. |
-| `{ type: 'global-css', global, document }` | ← worker | Response to `compile`. Inject `global` once into a persistent sheet, `document` into a separate per-page sheet. |
-| `{ type: 'document-css', document }` | ← worker | Response to `build`. Replace the per-page sheet content. |
+| `{ type: 'compile', css, classes }` | → worker | Full compile. `css` is optional custom `@theme` CSS. Always produces a fresh result for exactly the classes provided. |
+| `{ type: 'ready' }` | ← worker | Worker initialized. Send your first `compile` here. |
+| `{ type: 'global-css', global, document }` | ← worker | Response to `compile`. Inject `global` once (preflight + full theme); replace `document` (utilities) on every update. |
 | `{ type: 'error', message }` | ← worker | Compilation error. |
 
 ## Demo
