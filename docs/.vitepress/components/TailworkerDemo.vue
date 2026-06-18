@@ -3,13 +3,13 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
 import TailworkerClass from '@benkhz/tailworker/worker?worker'
 
-const status = ref<'initializing' | 'ready' | 'compiling' | 'error'>('initializing')
+const status = ref<'initializing' | 'ready' | 'error'>('initializing')
+const globalCss = ref('')
 const documentCss = ref('')
 const classInput = ref('')
 const chips = ref<string[]>(['text-blue-500', 'font-bold', 'rounded', 'px-4', 'py-2', 'bg-blue-50'])
 
 let worker: InstanceType<typeof TailworkerClass> | null = null
-let compilerReady = false
 
 function allClasses(): string[] {
   return Array.from(new Set(chips.value.flatMap((c) => c.split(/\s+/)).filter(Boolean)))
@@ -19,26 +19,16 @@ function send(msg: WorkerIncoming) {
   worker?.postMessage(msg)
 }
 
-function rebuild() {
-  status.value = 'compiling'
-  // fall back to compile if the document compiler isn't initialised yet
-  if (compilerReady) {
-    send({ type: 'build', classes: allClasses() })
-  } else {
-    send({ type: 'compile', css: '', classes: allClasses() })
-  }
-}
-
-function compileGlobal() {
-  status.value = 'compiling'
+function compile() {
+  status.value = 'initializing'
   send({ type: 'compile', css: '', classes: allClasses() })
 }
 
 function reset() {
   chips.value = []
+  globalCss.value = ''
   documentCss.value = ''
-  compilerReady = false
-  compileGlobal()
+  compile()
 }
 
 onMounted(() => {
@@ -47,12 +37,9 @@ onMounted(() => {
   worker.onmessage = (event: MessageEvent<WorkerOutgoing>) => {
     const msg = event.data
     if (msg.type === 'ready') {
-      send({ type: 'compile', css: '', classes: allClasses() })
+      compile()
     } else if (msg.type === 'global-css') {
-      compilerReady = true
-      documentCss.value = msg.document
-      status.value = 'ready'
-    } else if (msg.type === 'document-css') {
+      globalCss.value = msg.global
       documentCss.value = msg.document
       status.value = 'ready'
     } else if (msg.type === 'error') {
@@ -70,13 +57,12 @@ function addChip() {
   if (!val) return
   chips.value.push(...val.split(/\s+/).filter(Boolean))
   classInput.value = ''
-  rebuild()
+  compile()
 }
 
 function removeChip(i: number) {
   chips.value.splice(i, 1)
-  compilerReady = false
-  compileGlobal()
+  compile()
 }
 </script>
 
@@ -106,13 +92,25 @@ function removeChip(i: number) {
     </div>
 
     <div class="demo-actions">
-      <button class="demo-btn demo-btn--secondary" @click="compileGlobal">Compile Global</button>
+      <button class="demo-btn demo-btn--secondary" @click="compile">Compile Global</button>
       <button class="demo-btn demo-btn--ghost" @click="reset">Reset</button>
     </div>
 
     <details class="demo-accordion">
       <summary class="demo-accordion-summary">
-        Generated CSS
+        Global CSS
+        <span v-if="globalCss" class="demo-accordion-hint">{{ globalCss.split('\n').length }} lines — preflight + full theme</span>
+        <span v-else class="demo-accordion-hint">empty</span>
+      </summary>
+      <div class="demo-output">
+        <pre v-if="globalCss">{{ globalCss }}</pre>
+        <span v-else class="demo-placeholder">No global CSS yet.</span>
+      </div>
+    </details>
+
+    <details class="demo-accordion">
+      <summary class="demo-accordion-summary">
+        Utilities CSS
         <span v-if="documentCss" class="demo-accordion-hint">{{ documentCss.split('\n').length }} lines</span>
         <span v-else class="demo-accordion-hint">empty</span>
       </summary>
@@ -243,6 +241,7 @@ function removeChip(i: number) {
 
 .demo-accordion {
   border: none;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .demo-accordion-summary {
