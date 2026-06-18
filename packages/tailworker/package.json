@@ -11,11 +11,8 @@
   },
   "exports": {
     ".": {
-      "import": "./dist/index.js",
+      "import": "./src/worker.ts",
       "types": "./dist/index.d.ts"
-    },
-    "./worker": {
-      "import": "./src/worker.ts"
     },
     "./bundled": {
       "import": "./dist/worker.js"

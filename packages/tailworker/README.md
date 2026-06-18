@@ -18,7 +18,7 @@ Tailwind is resolved from your own dependencies. Use Vite's `?worker` import to 
 
 ```ts
 import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
-import TailworkerClass from '@benkhz/tailworker/worker?worker'
+import TailworkerClass from '@benkhz/tailworker?worker'
 
 const worker = new TailworkerClass()
 

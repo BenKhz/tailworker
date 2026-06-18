@@ -28,7 +28,7 @@ Your build already has `tailwindcss` — the worker just moves compilation off t
 
 ```ts
 import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
-import TailworkerClass from '@benkhz/tailworker/worker?worker'
+import TailworkerClass from '@benkhz/tailworker?worker'
 
 const worker = new TailworkerClass()
 
