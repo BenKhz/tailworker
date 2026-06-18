@@ -75,7 +75,8 @@ function addChip() {
 
 function removeChip(i: number) {
   chips.value.splice(i, 1)
-  rebuild()
+  compilerReady = false
+  compileGlobal()
 }
 </script>
 
