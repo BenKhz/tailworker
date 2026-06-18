@@ -7,9 +7,9 @@ const status = ref<'initializing' | 'ready' | 'compiling' | 'error'>('initializi
 const documentCss = ref('')
 const classInput = ref('')
 const chips = ref<string[]>(['text-blue-500', 'font-bold', 'rounded', 'px-4', 'py-2', 'bg-blue-50'])
-const inputEl = ref<HTMLInputElement | null>(null)
 
 let worker: InstanceType<typeof TailworkerClass> | null = null
+let compilerReady = false
 
 function allClasses(): string[] {
   return Array.from(new Set(chips.value.flatMap((c) => c.split(/\s+/)).filter(Boolean)))
@@ -17,6 +17,28 @@ function allClasses(): string[] {
 
 function send(msg: WorkerIncoming) {
   worker?.postMessage(msg)
+}
+
+function rebuild() {
+  status.value = 'compiling'
+  // fall back to compile if the document compiler isn't initialised yet
+  if (compilerReady) {
+    send({ type: 'build', classes: allClasses() })
+  } else {
+    send({ type: 'compile', css: '', classes: allClasses() })
+  }
+}
+
+function compileGlobal() {
+  status.value = 'compiling'
+  send({ type: 'compile', css: '', classes: allClasses() })
+}
+
+function reset() {
+  chips.value = []
+  documentCss.value = ''
+  compilerReady = false
+  compileGlobal()
 }
 
 onMounted(() => {
@@ -27,6 +49,7 @@ onMounted(() => {
     if (msg.type === 'ready') {
       send({ type: 'compile', css: '', classes: allClasses() })
     } else if (msg.type === 'global-css') {
+      compilerReady = true
       documentCss.value = msg.document
       status.value = 'ready'
     } else if (msg.type === 'document-css') {
@@ -47,14 +70,12 @@ function addChip() {
   if (!val) return
   chips.value.push(...val.split(/\s+/).filter(Boolean))
   classInput.value = ''
-  status.value = 'compiling'
-  send({ type: 'build', classes: allClasses() })
+  rebuild()
 }
 
 function removeChip(i: number) {
   chips.value.splice(i, 1)
-  status.value = 'compiling'
-  send({ type: 'build', classes: allClasses() })
+  rebuild()
 }
 </script>
 
@@ -67,7 +88,6 @@ function removeChip(i: number) {
 
     <div class="demo-input-row">
       <input
-        ref="inputEl"
         v-model="classInput"
         class="demo-input"
         placeholder="e.g. text-red-500 underline"
@@ -81,12 +101,25 @@ function removeChip(i: number) {
         {{ chip }}
         <button class="demo-chip-remove" @click="removeChip(i)" aria-label="Remove">×</button>
       </span>
+      <span v-if="chips.length === 0" class="demo-placeholder">No classes added yet.</span>
     </div>
 
-    <div class="demo-output">
-      <pre v-if="documentCss">{{ documentCss }}</pre>
-      <span v-else class="demo-placeholder">Generated CSS will appear here…</span>
+    <div class="demo-actions">
+      <button class="demo-btn demo-btn--secondary" @click="compileGlobal">Compile Global</button>
+      <button class="demo-btn demo-btn--ghost" @click="reset">Reset</button>
     </div>
+
+    <details class="demo-accordion">
+      <summary class="demo-accordion-summary">
+        Generated CSS
+        <span v-if="documentCss" class="demo-accordion-hint">{{ documentCss.split('\n').length }} lines</span>
+        <span v-else class="demo-accordion-hint">empty</span>
+      </summary>
+      <div class="demo-output">
+        <pre v-if="documentCss">{{ documentCss }}</pre>
+        <span v-else class="demo-placeholder">No utilities generated — the class names may not exist in Tailwind v4.</span>
+      </div>
+    </details>
   </div>
 </template>
 
@@ -154,6 +187,18 @@ function removeChip(i: number) {
 }
 .demo-btn:hover { opacity: 0.85; }
 
+.demo-btn--secondary {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-text-1);
+  border: 1px solid var(--vp-c-divider);
+}
+
+.demo-btn--ghost {
+  background: none;
+  color: var(--vp-c-text-2);
+  border: 1px solid var(--vp-c-divider);
+}
+
 .demo-chips {
   display: flex;
   flex-wrap: wrap;
@@ -187,11 +232,54 @@ function removeChip(i: number) {
 }
 .demo-chip-remove:hover { opacity: 1; }
 
+.demo-actions {
+  display: flex;
+  gap: 8px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--vp-c-divider);
+  background: var(--vp-c-bg-soft);
+}
+
+.demo-accordion {
+  border: none;
+}
+
+.demo-accordion-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--vp-c-text-1);
+  background: var(--vp-c-bg-soft);
+  user-select: none;
+  list-style: none;
+}
+.demo-accordion-summary::-webkit-details-marker { display: none; }
+.demo-accordion-summary::before {
+  content: '▶';
+  font-size: 10px;
+  color: var(--vp-c-text-3);
+  transition: transform 0.15s;
+}
+details[open] .demo-accordion-summary::before {
+  transform: rotate(90deg);
+}
+
+.demo-accordion-hint {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--vp-c-text-3);
+  font-family: var(--vp-font-family-mono);
+}
+
 .demo-output {
   padding: 16px;
-  background: var(--vp-c-bg-soft);
+  background: var(--vp-c-bg);
   max-height: 320px;
   overflow-y: auto;
+  border-top: 1px solid var(--vp-c-divider);
 }
 
 .demo-output pre {
@@ -206,5 +294,6 @@ function removeChip(i: number) {
 .demo-placeholder {
   color: var(--vp-c-text-3);
   font-style: italic;
+  font-size: 13px;
 }
 </style>
