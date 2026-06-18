@@ -2,7 +2,7 @@
 
 Tailwind CSS v4 compilation in a Web Worker — off the main thread.
 
-→ **[Full docs & live demo](https://DOCS_URL_HERE)**
+→ **[Full docs & live demo](https://benkhz.github.io/tailworker/)**
 
 ## Install
 
