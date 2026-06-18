@@ -1,6 +1,6 @@
 {
   "name": "@benkhz/tailweb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Tailwind CSS v4 compilation in a Web Worker — off the main thread",
   "license": "MIT",
   "private": false,
@@ -13,10 +13,11 @@
   },
   "exports": {
     ".": {
-      "import": "./src/worker.ts",
-      "types": "./dist/index.d.ts"
+      "types": "./dist/index.d.ts",
+      "import": "./src/worker.ts"
     },
     "./bundled": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/worker.js"
     }
   },
