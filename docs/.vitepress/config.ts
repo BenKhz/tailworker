@@ -1,13 +1,13 @@
 import { defineConfig } from 'vitepress'
 
 export default defineConfig({
-  title: 'tailworker',
+  title: 'tailweb',
   description: 'Tailwind CSS v4 in a Web Worker',
-  base: '/tailworker/', // remove this if you set a custom domain on GitHub Pages
+  base: '/tailweb/', // remove this if you set a custom domain on GitHub Pages
   themeConfig: {
     nav: [
-      { text: 'npm', link: 'https://www.npmjs.com/package/@benkhz/tailworker' },
-      { text: 'GitHub', link: 'https://github.com/Benkhz/tailworker' },
+      { text: 'npm', link: 'https://www.npmjs.com/package/@benkhz/tailweb' },
+      { text: 'GitHub', link: 'https://github.com/Benkhz/tailweb' },
     ],
     footer: {
       message: 'Released under the MIT License.',

@@ -1,5 +1,5 @@
-import type { WorkerOutgoing } from '@benkhz/tailworker'
-import TailworkerClass from '@benkhz/tailworker/worker?worker'
+import type { WorkerOutgoing } from '@benkhz/tailweb'
+import TailworkerClass from '@benkhz/tailweb/worker?worker'
 
 const worker = new TailworkerClass()
 

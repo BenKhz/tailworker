@@ -1,4 +1,4 @@
-# @benkhz/tailworker
+# @benkhz/tailweb
 
 Tailwind CSS v4 compilation in a Web Worker — off the main thread.
 
@@ -7,7 +7,7 @@ Tailwind CSS v4 compilation in a Web Worker — off the main thread.
 ## Install
 
 ```sh
-npm install @benkhz/tailworker
+npm install @benkhz/tailweb
 ```
 
 ## Usage
@@ -17,8 +17,8 @@ npm install @benkhz/tailworker
 Tailwind is resolved from your own dependencies. Use Vite's `?worker` import to run compilation off the main thread.
 
 ```ts
-import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
-import TailworkerClass from '@benkhz/tailworker?worker'
+import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailweb'
+import TailworkerClass from '@benkhz/tailweb?worker'
 
 const worker = new TailworkerClass()
 
@@ -38,7 +38,7 @@ Tailwind is bundled inside the worker — no additional dependencies needed.
 
 ```ts
 const worker = new Worker(
-  new URL('@benkhz/tailworker/bundled', import.meta.url),
+  new URL('@benkhz/tailweb/bundled', import.meta.url),
   { type: 'module' },
 )
 ```

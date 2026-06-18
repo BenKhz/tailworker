@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
-import TailworkerClass from '@benkhz/tailworker?worker'
+import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailweb'
+import TailworkerClass from '@benkhz/tailweb?worker'
 
 const status = ref<'initializing' | 'ready' | 'error'>('initializing')
 const globalCss = ref('')

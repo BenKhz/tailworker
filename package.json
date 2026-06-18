@@ -4,10 +4,10 @@
   "type": "module",
   "scripts": {
     "dev": "pnpm --filter docs dev",
-    "build": "pnpm --filter @benkhz/tailworker build && pnpm --filter docs build",
-    "test": "pnpm --filter @benkhz/tailworker test",
+    "build": "pnpm --filter @benkhz/tailweb build && pnpm --filter docs build",
+    "test": "pnpm --filter @benkhz/tailweb test",
     "playground": "pnpm --filter playground dev",
-    "release": "pnpm --filter @benkhz/tailworker build && pnpm --filter @benkhz/tailworker publish --access public"
+    "release": "pnpm --filter @benkhz/tailweb build && pnpm --filter @benkhz/tailweb publish --access public"
   },
   "devDependencies": {
     "typescript": "^5.9.3"

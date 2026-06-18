@@ -14,9 +14,9 @@ importers:
 
   docs:
     dependencies:
-      '@benkhz/tailworker':
+      '@benkhz/tailweb':
         specifier: workspace:^
-        version: link:../packages/tailworker
+        version: link:../packages/tailweb
     devDependencies:
       vitepress:
         specifier: ^1.6.3
@@ -25,7 +25,7 @@ importers:
         specifier: ^3.5.16
         version: 3.5.38(typescript@5.9.3)
 
-  packages/tailworker:
+  packages/tailweb:
     devDependencies:
       tailwindcss:
         specifier: ^4.3.1
@@ -39,9 +39,9 @@ importers:
 
   playground:
     dependencies:
-      '@benkhz/tailworker':
+      '@benkhz/tailweb':
         specifier: workspace:^
-        version: link:../packages/tailworker
+        version: link:../packages/tailweb
       tailwindcss:
         specifier: ^4.3.1
         version: 4.3.1

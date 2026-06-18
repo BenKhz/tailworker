@@ -2,7 +2,7 @@
 title: tailworker
 ---
 
-# @benkhz/tailworker
+# @benkhz/tailweb
 
 Tailwind CSS v4 compilation in a Web Worker — off the main thread.
 
@@ -11,11 +11,11 @@ Tailwind CSS v4 compilation in a Web Worker — off the main thread.
 ::: code-group
 
 ```sh [npm]
-npm install @benkhz/tailworker
+npm install @benkhz/tailweb
 ```
 
 ```sh [pnpm]
-pnpm add @benkhz/tailworker
+pnpm add @benkhz/tailweb
 ```
 
 :::
@@ -27,8 +27,8 @@ pnpm add @benkhz/tailworker
 Your build already has `tailwindcss` — the worker just moves compilation off the main thread.
 
 ```ts
-import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailworker'
-import TailworkerClass from '@benkhz/tailworker?worker'
+import type { WorkerIncoming, WorkerOutgoing } from '@benkhz/tailweb'
+import TailworkerClass from '@benkhz/tailweb?worker'
 
 const worker = new TailworkerClass()
 
@@ -54,7 +54,7 @@ worker.postMessage({ type: 'build', classes: ['text-blue-500', 'font-bold'] } sa
 
 ```ts
 const worker = new Worker(
-  new URL('@benkhz/tailworker/bundled', import.meta.url),
+  new URL('@benkhz/tailweb/bundled', import.meta.url),
   { type: 'module' },
 )
 ```
