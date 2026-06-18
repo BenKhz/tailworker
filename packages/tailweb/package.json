@@ -1,6 +1,8 @@
 {
   "name": "@benkhz/tailweb",
   "version": "0.1.0",
+  "description": "Tailwind CSS v4 compilation in a Web Worker — off the main thread",
+  "license": "MIT",
   "private": false,
   "type": "module",
   "scripts": {
