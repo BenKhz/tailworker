@@ -17,7 +17,7 @@
     "./worker": {
       "import": "./src/worker.ts"
     },
-    "./dist/worker": {
+    "./bundled": {
       "import": "./dist/worker.js"
     }
   },

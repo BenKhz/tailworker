@@ -40,7 +40,7 @@ Tailwind is bundled inside the worker — no additional dependencies needed.
 
 ```ts
 const worker = new Worker(
-  new URL('@benkhz/tailworker/dist/worker.js', import.meta.url),
+  new URL('@benkhz/tailworker/bundled', import.meta.url),
   { type: 'module' },
 )
 ```

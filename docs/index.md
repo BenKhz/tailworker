@@ -56,7 +56,7 @@ worker.postMessage({ type: 'build', classes: ['text-blue-500', 'font-bold'] })
 
 ```ts
 const worker = new Worker(
-  new URL('@benkhz/tailworker/dist/worker.js', import.meta.url),
+  new URL('@benkhz/tailworker/bundled', import.meta.url),
   { type: 'module' },
 )
 ```
